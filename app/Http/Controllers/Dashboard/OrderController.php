@@ -30,6 +30,8 @@ class OrderController extends Controller
             $order->user->notify(new OrderStatusChanged($order,$newStatus));
         }
 
+//        \App\Events\OrderStatusChanged::dispatch($order);
+
         $order->update([
             'status' => $request->status
         ]);
