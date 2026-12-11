@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -49,6 +51,26 @@ class User extends Authenticatable implements MustVerifyEmail
     public function usages()
     {
         return $this->hasMany(CouponUsage::class);
+    }
+
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
+
+    public function assignTickets(Ticket $ticket): HasMany
+    {
+        return $this->hasMany(Ticket::class,'assigned_to');
+    }
+
+    public function ticketMessages(): HasMany
+    {
+        return $this->hasMany(TicketMessage::class);
+    }
+
+    public function statusChanged(): HasMany
+    {
+        return $this->hasMany(User::class,'changed_by');
     }
 
     /**
