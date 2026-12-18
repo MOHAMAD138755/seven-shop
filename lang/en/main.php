@@ -36,4 +36,5 @@ return[
     'Best Favorite Products' => 'Best Favorite Products',
     'Add To Cart' => 'Add To Cart',
     'More Information' => 'More Information',
+    'Ticket' => 'Ticket'
 ];

@@ -15,6 +15,7 @@ use App\Http\Controllers\Main\CouponController;
 use App\Http\Controllers\Main\HomeController;
 use App\Http\Controllers\Main\PaymentController;
 use App\Http\Controllers\Main\ReactionController;
+use App\Http\Controllers\Main\TicketController;
 use App\Http\Middleware\LoginAdmin;
 use Illuminate\Support\Facades\Route;
 
@@ -59,6 +60,10 @@ Route::domain('sevenshop.test')->group(function () {
         Route::controller(CouponController::class)->group(function () {
             Route::post('coupon/check', 'check')->name('coupon.check');
             Route::get('coupon/check/delete', 'check_delete')->name('coupon.check.delete');
+        });
+
+        Route::controller(TicketController::class)->group(function () {
+            Route::get('ticket/show', 'show')->name('ticket.show');
         });
 
         Route::prefix('Dashboard')

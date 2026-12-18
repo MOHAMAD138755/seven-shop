@@ -36,4 +36,5 @@ return[
     'Carts' => 'سبد خرید',
     'Add To Cart' => 'افزودن به سبد خرید',
     'More Information' => 'اطلاعات بیشتر...',
+    'Ticket' => 'تیکت'
 ];

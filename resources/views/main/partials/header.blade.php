@@ -29,6 +29,9 @@
                 </form>
                 <a href="{{ route('home.profile',['lang' => app()->getLocale()]) }}">{{__('main.User Profile')}}<i class="fa-solid fa-user"></i></a>
                 <a href="{{ route('reaction.show',['lang' => app()->getLocale()]) }}">{{__('main.Favorite')}}<i class="fa-solid fa-heart"></i></a>
+                @if(!auth()->user()->hasRole('administrator'))
+                    <a href="{{ route('ticket.show',['lang' => app()->getLocale()]) }}">{{__('main.Ticket')}}<i class="fa-solid fa-headset"></i></a>
+                @endif
             @endauth
 
             <a href="{{ url('/'.app()->getLocale().'#footer') }}">{{__('main.About Us')}}<i class="fa-solid fa-circle-info"></i></a>
