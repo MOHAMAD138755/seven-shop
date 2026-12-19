@@ -7,6 +7,7 @@ use App\Models\Department;
 use App\Models\Ticket;
 use App\Models\TicketAttachment;
 use App\Models\TicketStatusHistories;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -77,5 +78,30 @@ class TicketController extends Controller
 
             throw $throwable;
         }
+    }
+
+    public function cancel(string $lang,Ticket $ticket): RedirectResponse
+    {
+        abort_unless($ticket->user_id === auth()->id(), 403);
+
+        if (!in_array($ticket->status,['open','waiting'])){
+            toastr('این تیکت قابل لغو نیست.', 'error');
+            return back();
+        }
+
+        $oldStatus = $ticket->status;
+        $ticket->update([
+            'status' => 'closed'
+        ]);
+
+        TicketStatusHistories::create([
+            'ticket_id' => $ticket->id,
+            'old_status' => $oldStatus,
+            'new_status' => 'closed',
+            'changed_by' => auth()->id(),
+        ]);
+
+        \Flasher\Toastr\Prime\toastr('تیکت با موفقیت لغو شد.','success');
+        return back();
     }
 }

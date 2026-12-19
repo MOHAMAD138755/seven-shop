@@ -122,10 +122,10 @@
 
                                     @if(in_array($ticket->status, ['open', 'waiting']))
 
-                                        <form action="#" method="POST"
+                                        <form action="{{ route('ticket.cancel',['lang' => app()->getLocale(),'ticket' => $ticket->id]) }}" method="post"
                                               onsubmit="return confirm('آیا از لغو این تیکت مطمئن هستید؟')">
                                             @csrf
-                                            @method('DELETE')
+                                            @method('PUT')
 
                                             <button type="submit"
                                                     title="لغو تیکت"
