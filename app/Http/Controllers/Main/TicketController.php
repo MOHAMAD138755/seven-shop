@@ -113,4 +113,56 @@ class TicketController extends Controller
 
         return view('main.ticket.ticketMessages',compact('ticket'));
     }
+
+    public function reply(string $lang,Ticket $ticket,Request $request)
+    {
+        abort_unless($ticket->user_id === auth()->id(), 403);
+
+        if (in_array($ticket->status,['closed','waiting'])){
+            \Flasher\Toastr\Prime\toastr('امکان پاسخ به تیکت های بسته شده وجود ندارد','warning');
+            return back();
+        }
+
+        $data = $request->validate([
+            'message' => 'required|max:1000|string|min:10',
+            'image' => 'nullable|file|image|mimes:jpeg,png,jpg|max:2048',
+        ]);
+
+        $path = null;
+        try {
+            return DB::transaction(function () use ($data,$request,&$path,$ticket) {
+                $ticketMessages = $ticket->ticketMessages()->create([
+                    'message' => $data['message'],
+                    'is_internal' => 0,
+                    'user_id' => auth()->id(),
+                ]);
+
+                if ($request->hasFile('image')) {
+                    $path = Storage::disk('public')->putFile('tickets', $data['image']);
+
+                    TicketAttachment::create([
+                        'ticket_message_id' => $ticketMessages->id,
+                        'file_name' => $data['image']->getClientOriginalName(),
+                        'file_path' => $path,
+                        'mime_type' => $data['image']->getClientMimeType(),
+                        'size' => $data['image']->getSize(),
+                    ]);
+                }
+
+                $ticket->update([
+                    'status' => 'open',
+                ]);
+
+                \Flasher\Toastr\Prime\toastr('پیام جدید با موفقیت ایجاد شد.','success');
+                return back();
+
+            });
+        }catch (\Throwable $throwable){
+            if ($path){
+                Storage::disk('public')->delete($path);
+            }
+
+            throw $throwable;
+        }
+    }
 }

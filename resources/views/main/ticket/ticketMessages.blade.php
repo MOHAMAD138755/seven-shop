@@ -118,6 +118,60 @@
 
         </div>
 
+        <form style="background-color: rgba(187,179,186,0.7);border-radius: 10px" action="{{ route('ticket.reply',['lang' => app()->getLocale(),'ticket' => $ticket->id]) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:20px; border-bottom:1px solid #eee;">
+
+                <h3 style="font-size:18px; font-weight:700; margin:0; color:#222;">
+                    <i class="bi bi-ticket-detailed" style="color:#2563eb;"></i>
+                    ثبت پیام جدید
+                </h3>
+
+            </div>
+
+            <div style="padding:22px;">
+                <div>
+
+                    <label style="display:block; font-size:14px; font-weight:600; margin-bottom:9px;">
+                        متن پیام
+                    </label>
+
+                    <textarea name="message"
+                              rows="5"
+                              placeholder="توضیحات درخواست خود را بنویسید..."
+                              required
+                              style="width:100%; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}</textarea>
+
+                </div>
+
+                <div>
+
+                    <label style="display:block; font-size:14px; font-weight:600; margin-bottom:9px;">
+                        انتخاب فایل<span style="color: red">(jpg,png)</span>
+                    </label>
+
+                    <input name="image"
+                           type="file"
+                           style="width:100%; cursor: pointer; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}
+
+                </div>
+
+            </div>
+
+            <div style="display:flex; justify-content:flex-start; flex-wrap:wrap; gap:10px; padding:18px 22px; border-top:1px solid #eee;">
+                <button type="submit"
+                        style="border:0; background:#2563eb; color:#fff; padding:11px 25px; border-radius:8px; cursor:pointer; font-size:13px;">
+                    <i class="bi bi-send"></i>
+                    ثبت پیام جدید
+                </button>
+
+            </div>
+
+        </form>
+
+        <br>
         <div style="background: #fff; border: 1px solid #e8ebf0; border-radius: 16px; padding: 25px; margin-bottom: 20px;">
 
             <h3 style="font-size: 16px; font-weight: 800; margin: 0 0 20px;">
