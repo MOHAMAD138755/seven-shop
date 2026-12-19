@@ -56,6 +56,13 @@
 
                             <td style="padding:16px 10px; font-weight:600;">
                                 {{ $ticket->subject }}
+
+                                @if($ticket->ticketMessages->contains(fn($message) => $message->ticketAttachments->isNotEmpty()))
+                                    <span style="color: #0d6efd; margin-right: 5px;" title="دارای فایل پیوست">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                    </span>
+                                @endif
+
                             </td>
 
                             <td style="padding:16px 10px;">
@@ -100,7 +107,7 @@
                             </td>
 
                             <td style="padding:16px 10px; color:#777;">
-                                {{ $ticket->created_at?->format('Y/m/d') }}
+                                {{ \Morilog\Jalali\Jalalian::fromDateTime($ticket->created_at)->format('Y-m-d H:i:s') }}
                             </td>
 
                             <td style="padding:16px 10px;">
@@ -110,7 +117,7 @@
                                     <a href="#"
                                        title="مشاهده جزئیات"
                                        style="width:34px; height:34px; display:flex; align-items:center; justify-content:center; border:1px solid #2563eb; color:#2563eb; border-radius:7px; text-decoration:none;">
-                                        <i class="bi bi-eye"></i>
+                                        <i class="fa-solid fa-eye"></i>
                                     </a>
 
                                     @if(in_array($ticket->status, ['open', 'waiting']))
@@ -123,7 +130,7 @@
                                             <button type="submit"
                                                     title="لغو تیکت"
                                                     style="width:34px; height:34px; border:1px solid #dc2626; color:#dc2626; background:#fff; border-radius:7px; cursor:pointer;">
-                                                <i class="bi bi-x-circle"></i>
+                                                <i class="fa-solid fa-circle-xmark"></i>
                                             </button>
                                         </form>
 
@@ -173,7 +180,7 @@
 
         <div style="background:#fff; width:100%; max-width:650px; max-height:90vh; overflow-y:auto; border-radius:15px; box-shadow:0 10px 40px rgba(0,0,0,0.2);">
 
-            <form action="#" method="POST">
+            <form action="{{ route('ticket.create',['lang' => app()->getLocale()]) }}" method="POST" enctype="multipart/form-data">
                 @csrf
 
 
@@ -265,6 +272,18 @@
                                   placeholder="توضیحات درخواست خود را بنویسید..."
                                   required
                                   style="width:100%; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}</textarea>
+
+                    </div>
+
+                    <div>
+
+                        <label style="display:block; font-size:14px; font-weight:600; margin-bottom:9px;">
+                            انتخاب فایل<span style="color: red">(jpg,png)</span>
+                        </label>
+
+                        <input name="image"
+                               type="file"
+                               style="width:100%; cursor: pointer; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}
 
                     </div>
 
