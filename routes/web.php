@@ -66,6 +66,7 @@ Route::domain('sevenshop.test')->group(function () {
             Route::get('ticket/show', 'show')->name('ticket.show');
             Route::post('ticket/create', 'create')->name('ticket.create');
             Route::put('ticket/cancel/{ticket}', 'cancel')->name('ticket.cancel');
+            Route::get('ticket/details/{ticket}', 'details')->name('ticket.details');
         });
 
         Route::prefix('Dashboard')

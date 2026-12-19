@@ -114,7 +114,7 @@
 
                                 <div style="display:flex; align-items:center; justify-content:center; gap:7px;">
 
-                                    <a href="#"
+                                    <a href="{{ route('ticket.details',['lang' => app()->getLocale(),'ticket' => $ticket->id]) }}"
                                        title="مشاهده جزئیات"
                                        style="width:34px; height:34px; display:flex; align-items:center; justify-content:center; border:1px solid #2563eb; color:#2563eb; border-radius:7px; text-decoration:none;">
                                         <i class="fa-solid fa-eye"></i>

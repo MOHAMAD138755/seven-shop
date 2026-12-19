@@ -104,4 +104,13 @@ class TicketController extends Controller
         \Flasher\Toastr\Prime\toastr('تیکت با موفقیت لغو شد.','success');
         return back();
     }
+
+    public function details(string $lang,Ticket $ticket): View
+    {
+        abort_unless($ticket->user_id === auth()->id(), 403);
+
+        $ticket->load('department','ticketMessages.ticketAttachments','ticketHistories');
+
+        return view('main.ticket.ticketMessages',compact('ticket'));
+    }
 }
