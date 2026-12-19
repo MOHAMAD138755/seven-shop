@@ -30,11 +30,11 @@ class OrderController extends Controller
             $order->user->notify(new OrderStatusChanged($order,$newStatus));
         }
 
-//        \App\Events\OrderStatusChanged::dispatch($order);
-
         $order->update([
             'status' => $request->status
         ]);
+
+        \App\Events\OrderStatusChanged::dispatch($order);
 
         \Flasher\Toastr\Prime\toastr('وضعیت با موفقیت بروزرسانی شد','success');
         return back();

@@ -40,4 +40,11 @@ return [
         'sender' => env('KAVENEGAR_SENDER'),
     ],
 
+    'freesms' => [
+        'username' => env('FREE_SMS_USERNAME'),
+        'password' => env('FREE_SMS_PASSWORD'),
+        'sender' => env('FREE_SMS_PHONE'),
+        'url' => env('FREE_SMS_URL'),
+    ],
+
 ];

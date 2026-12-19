@@ -22,10 +22,10 @@ class SendOrderStatusSms
      */
     public function handle(OrderStatusChanged $event): void
     {
-        $message = 'وضعیت خرید شما به ' . $event->order->status
-            . 'تغییر کرد'
-            . 'با تشکر از شما فروشگاه اینترنتی سون شاپ';
-
-        $this->smsService->sendSms($event->order->phone_number,$message);
+//        $message = 'وضعیت خرید شما به ' . $event->order->status
+//            . 'تغییر کرد'
+//            . 'با تشکر از شما فروشگاه اینترنتی سون شاپ';
+//
+//        $this->smsService->sendSms($event->order->phone_number,$message);
     }
 }
