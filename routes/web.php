@@ -159,6 +159,11 @@ Route::domain('sevenshop.test')->group(function () {
                         Route::get('coupons/edit/{coupon}', 'editForm')->name('Dashboard.EditCoupon');
                         Route::put('coupons/update/{coupon}', 'update')->name('Dashboard.UpdateCoupon');
                     });
+
+                Route::middleware(['role:administrator'])
+                    ->controller(\App\Http\Controllers\Dashboard\CouponUsageController::class)->group(function () {
+                        Route::get('coupon-usages', 'show')->name('Dashboard.couponUsages');
+                    });
             });
 
         require_once __DIR__ . "/auth.php";

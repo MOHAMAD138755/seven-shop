@@ -26,12 +26,12 @@ class CouponController extends Controller
             return $item->product->price * $item->quantity;
         });
 
-        $check_used = CouponUsage::where('coupon_id', $coupon->id)->where('user_id', auth()->id())->exists();
-
         if (!$coupon) {
-            \Flasher\Toastr\Prime\toastr('کد تخفیف به درستی وارد نشده', 'error');
+            \Flasher\Toastr\Prime\toastr('کد تخفیف به درستی وارد نشده یا در دسترس نیست', 'error');
             return back()->withInput();
         }
+
+        $check_used = CouponUsage::where('coupon_id', $coupon->id)->where('user_id', auth()->id())->exists();
 
         if ($check_used) {
             \Flasher\Toastr\Prime\toastr('این کد تخفیف قبلاً توسط شما استفاده شده است', 'error');
