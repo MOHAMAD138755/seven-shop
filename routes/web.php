@@ -173,6 +173,11 @@ Route::domain('sevenshop.test')->group(function () {
                     Route::get('departments/edit/{department}', 'editForm')->name('Dashboard.EditDepartment');
                     Route::put('departments/update/{department}', 'update')->name('Dashboard.UpdateDepartment');
                 });
+
+                Route::middleware(['role:administrator'])
+                    ->controller(\App\Http\Controllers\Dashboard\TicketController::class)->group(function () {
+                        Route::get('tickets', 'show')->name('Dashboard.tickets');
+                    });
             });
 
         require_once __DIR__ . "/auth.php";

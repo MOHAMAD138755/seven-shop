@@ -47,6 +47,9 @@
         <a href="{{ route('Dashboard.departments',['lang' => app()->getLocale()]) }}" class="nav-link">
             <i class="fa fa-sitemap"></i> Departments
         </a>
+        <a href="{{ route('Dashboard.tickets',['lang' => app()->getLocale()]) }}" class="nav-link">
+            <i class="fa fa-headset"></i> Tickets
+        </a>
         @endrole
         <div style="padding: 1rem 1.5rem; font-size: 0.75rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">
             Settings
