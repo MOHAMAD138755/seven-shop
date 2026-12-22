@@ -3,6 +3,7 @@
 use App\Http\Controllers\Dashboard\CategoryController;
 use App\Http\Controllers\Dashboard\CommentController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\DepartmentController;
 use App\Http\Controllers\Dashboard\LikeController;
 use App\Http\Controllers\Dashboard\OrderController;
 use App\Http\Controllers\Dashboard\PermissionController;
@@ -164,6 +165,14 @@ Route::domain('sevenshop.test')->group(function () {
                     ->controller(\App\Http\Controllers\Dashboard\CouponUsageController::class)->group(function () {
                         Route::get('coupon-usages', 'show')->name('Dashboard.couponUsages');
                     });
+
+                Route::controller(DepartmentController::class)->group(function () {
+                    Route::get('departments', 'show')->name('Dashboard.departments');
+                    Route::post('departments/create', 'create')->name('Dashboard.AddDepartment');
+                    Route::delete('departments/destroy/{department}', 'destroy')->name('Dashboard.DeleteDepartment');
+                    Route::get('departments/edit/{department}', 'editForm')->name('Dashboard.EditDepartment');
+                    Route::put('departments/update/{department}', 'update')->name('Dashboard.UpdateDepartment');
+                });
             });
 
         require_once __DIR__ . "/auth.php";
