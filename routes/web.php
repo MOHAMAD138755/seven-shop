@@ -179,6 +179,7 @@ Route::domain('sevenshop.test')->group(function () {
                         Route::get('tickets', 'show')->name('Dashboard.tickets');
                         Route::put('tickets/status/{ticket}', 'update')->name('Dashboard.UpdateTicketStatus');
                         Route::put('tickets/read/{ticket}', 'read')->name('Dashboard.UpdateTicketStatusRead');
+                        Route::post('tickets/reply/{ticket}', 'reply')->name('Dashboard.ReplyTicket');
                     });
             });
 

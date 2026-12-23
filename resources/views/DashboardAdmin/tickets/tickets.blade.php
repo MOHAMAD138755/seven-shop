@@ -321,9 +321,10 @@
 
                                 <td>
                                     @php
-                                       $assignedTo = $ticket->assignedTo ? ['دیده شده توسط: ',$ticket->assignedTo->name,'green'] : ['دیده نشده','(خالی)','red']
-                                     @endphp
-                                    <span style="color: {{ $assignedTo[2] }}">{{ $assignedTo[0] . $assignedTo[1] }}</span>
+                                        $assignedTo = $ticket->assignedTo ? ['دیده شده توسط: ',$ticket->assignedTo->name,'green'] : ['دیده نشده','(خالی)','red']
+                                    @endphp
+                                    <span
+                                        style="color: {{ $assignedTo[2] }}">{{ $assignedTo[0] . $assignedTo[1] }}</span>
                                 </td>
                                 <td>
                                     <span>{{ $ticket->subject }}
@@ -454,21 +455,21 @@
                                                 @php
                                                     $admin = $message->user_id == auth()->id();
                                                 @endphp
-
+                                                <strong style="color: #2563eb; margin-left: 6px;">
+                                                    {{ $admin ? $message->user->name.':نام پشتیبان' :  'کاربر' }}
+                                                </strong>
                                                 <p style="
                                                 margin: 0 0 10px;
                                                 line-height: 2;
                                                 font-size: 14px;
                                                 color: #334155;
                                             ">
-                                                    <strong style="color: #2563eb; margin-left: 6px;">
-                                                        {{ $admin ? 'شما' :  'کاربر' }}
-                                                    </strong>
                                                     {{ $message->message }}
                                                 </p>
 
                                                 @if($message->ticketAttachments->isNotEmpty())
-                                                    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
+                                                    <div
+                                                        style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px;">
 
                                                         @foreach($message->ticketAttachments as $attachment)
                                                             <a href="{{ asset('storage/'.$attachment->file_path) }}"
@@ -494,15 +495,106 @@
                                             </div>
 
                                         @endforeach
+                                        @if(in_array($ticket->status, ['open', 'answered']))
+
+                                            <form action="{{ route('Dashboard.ReplyTicket',['lang' => app()->getLocale(),'ticket' => $ticket->id]) }}" method="POST" enctype="multipart/form-data">
+                                                @csrf
+
+
+                                                <div style="display:flex; justify-content:center; align-items:center; padding:20px; border-bottom:1px solid #eee;">
+
+                                                    <h3 style="font-size:18px; font-weight:700; margin:0; color:#222;">
+                                                        <i class="bi bi-ticket-detailed" style="color:#2563eb;"></i>
+                                                        فرم پاسخ دادن
+                                                    </h3>
+
+                                                </div>
+
+                                                <div style="padding:22px;">
+
+                                                    <div>
+
+                                                        <label style="display:block; font-size:14px; font-weight:600; margin-bottom:9px;">
+                                                            متن پیام
+                                                        </label>
+
+                                                        <textarea name="message"
+                                                                  rows="5"
+                                                                  placeholder="پیام خود را بنویسید..."
+                                                                  required
+                                                                  style="width:100%; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}</textarea>
+
+                                                    </div>
+
+                                                    <div>
+
+                                                        <label style="display:block; font-size:14px; font-weight:600; margin-bottom:9px;">
+                                                            انتخاب فایل<span style="color: red">(jpg,png)</span>
+                                                        </label>
+
+                                                        <input name="image"
+                                                               type="file"
+                                                               style="width:100%; cursor: pointer; box-sizing:border-box; border:1px solid #ddd; border-radius:8px; padding:12px; font-size:13px; resize:vertical;">{{ old('message') }}
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div style="display:flex; justify-content:flex-start; flex-wrap:wrap; gap:10px; padding:18px 22px;">
+
+                                                    <button type="submit"
+                                                            style="width:100%;border:0;margin: 0 auto; background:#2563eb; color:#fff; padding:11px 25px; border-radius:8px; cursor:pointer; font-size:13px;">
+                                                        <i class="bi bi-send"></i>
+                                                        ثبت تیکت
+                                                    </button>
+
+                                                </div>
+
+                                            </form>
+
+                                        @else
+                                            <p style="font-size: 18px;color: red">امکان ارسال پیام برای تیکت های بسته شده و لغو شده وجود ندارد</p>
+                                        @endif
+
+                                        @forelse($ticket->ticketHistories as $history)
+
+                                            <div
+                                                style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 14px 0; border-bottom: 1px solid #f0f1f4;">
+
+                                                <div style="font-size: 13px;">
+                                                <span style="color: #8992a2;">
+                                                    {{ $statuses[$history->old_status][0] ?? $history->old_status ?? 'ایجاد تیکت' }}
+                                                </span>
+
+                                                    <i class="fa-solid fa-arrow-left"
+                                                       style="font-size: 11px; color: #a0a7b3; margin: 0 10px;"></i>
+
+                                                    <strong>
+                                                        {{ $statuses[$history->new_status][0] ?? $history->new_status ?? '' }}
+                                                    </strong>
+                                                </div>
+
+                                                <span style="font-size: 11px; color: #9299a6;">
+                                                    {{ \Morilog\Jalali\Jalalian::fromDateTime($history->created_at)->format('Y-m-d H:i:s') }}
+                                                </span>
+
+                                            </div>
+
+                                        @empty
+                                            <div
+                                                style="text-align: center; color: #9aa1ad; padding: 20px; font-size: 13px;">
+                                                تاریخچه‌ای ثبت نشده است.
+                                            </div>
+                                        @endforelse
 
                                         <div style="
                                         padding: 15px 0 0;
-                                        border-top: 1px solid #e2e8f0;
                                         margin-top: 20px;
                                         text-align: center;
                                     ">
-                                            <button onclick="document.getElementById('order-details-{{ $ticket->id }}').hidePopover()"
-                                                    style="
+                                            <button
+                                                onclick="document.getElementById('order-details-{{ $ticket->id }}').hidePopover()"
+                                                style="
                                                     padding: 9px 28px;
                                                     border-radius: 8px;
                                                     border: none;
@@ -530,7 +622,7 @@
         </div>
         <script type="text/javascript">
             const markTicketRead = (ticketId) => {
-                fetch(`/{{ app()->getLocale() }}/Dashboard/tickets/read/${ticketId}`,{
+                fetch(`/{{ app()->getLocale() }}/Dashboard/tickets/read/${ticketId}`, {
                     method: 'PUT',
                     headers: {
                         'X-CSRF-TOKEN': '{{ csrf_token() }}',
