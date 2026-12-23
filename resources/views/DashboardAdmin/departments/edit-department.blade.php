@@ -291,6 +291,7 @@
                         <thead>
                         <tr>
                             <th>نام پشتیبان</th>
+                            <th>توضیحات یا اسلاگ</th>
                             <th>زمان ایجاد شدن</th>
                             <th>زمان ویرایش شدن</th>
                         </tr>
@@ -302,6 +303,13 @@
                                 <div class="user-info">
                                     <div>
                                         <strong>{{ $department->name }}</strong>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="user-info">
+                                    <div>
+                                        <strong>{{ $department->description ?? 'ندارد' }}</strong>
                                     </div>
                                 </div>
                             </td>
@@ -324,6 +332,11 @@
                     <div class="form-group">
                         <label>نام پشتیبان</label>
                         <input type="text" name="department" value="{{ $department->name }}" placeholder="Enter name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>توضیحات یا اسلاگ</label>
+                        <input type="text" name="description" value="{{ $department->description }}" placeholder="Enter name">
                     </div>
 
                     <div class="form-actions">

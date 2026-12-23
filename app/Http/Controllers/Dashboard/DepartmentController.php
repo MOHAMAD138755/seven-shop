@@ -21,10 +21,12 @@ class DepartmentController extends Controller
     {
         $data = $request->validate([
             'department' => 'required|unique:departments,name|max:255|string',
+            'description' => 'nullable|string|max:255',
         ]);
 
         Department::create([
-            'name' => $data['department']
+            'name' => $data['department'],
+            'description' => $data['description'],
         ]);
 
         \Flasher\Toastr\Prime\toastr('با موفقیت ساخته شد', 'success');
@@ -53,10 +55,12 @@ class DepartmentController extends Controller
     {
         $data = $request->validate([
             'department' => ['required','string','max:255',Rule::unique('departments','name')->ignore($department->id)],
+            'description' => 'nullable|string|max:255',
         ]);
 
         $department->update([
-            'name' => $data['department']
+            'name' => $data['department'],
+            'description' => $data['description'],
         ]);
 
         \Flasher\Toastr\Prime\toastr('با موفقیت ویرایش شد','success');
