@@ -39,6 +39,7 @@
                         <th style="padding:16px 10px; font-weight:600;">دپارتمان</th>
                         <th style="padding:16px 10px; font-weight:600;">اولویت</th>
                         <th style="padding:16px 10px; font-weight:600;">وضعیت</th>
+                        <th style="padding:16px 10px; font-weight:600;">بازدید</th>
                         <th style="padding:16px 10px; font-weight:600;">تاریخ ثبت</th>
                         <th style="padding:16px 10px; font-weight:600;">عملیات</th>
                     </tr>
@@ -102,6 +103,19 @@
 
                                 <span style="display:inline-block; padding:6px 13px; border-radius:20px; color:{{ $status[1] }}; background:{{ $status[2] }}; font-size:12px;">
                                     {{ $status[0] }}
+                                </span>
+
+                            </td>
+
+
+                            <td style="padding:16px 10px;">
+
+                                @php
+                                    $assigned_to = $ticket->assigned_to ? [' دیده شده','green','white'] : [' دیده نشده','red','white'];
+                                @endphp
+
+                                <span style="display:inline-block; padding:6px 13px; border-radius:20px; color:{{ $assigned_to[1] }}; background:{{ $assigned_to[2] }}; font-size:12px;">
+                                    {{ $assigned_to[0] }}
                                 </span>
 
                             </td>

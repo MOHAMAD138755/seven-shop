@@ -320,7 +320,10 @@
                                 </td>
 
                                 <td>
-                                    <span>{{ $ticket->assignedTo?->name ?? 'پاسخ داده نشده' }}</span>
+                                    @php
+                                       $assignedTo = $ticket->assignedTo ? ['دیده شده توسط: ',$ticket->assignedTo->name,'green'] : ['دیده نشده','(خالی)','red']
+                                     @endphp
+                                    <span style="color: {{ $assignedTo[2] }}">{{ $assignedTo[0] . $assignedTo[1] }}</span>
                                 </td>
                                 <td>
                                     <span>{{ $ticket->subject }}
@@ -353,7 +356,7 @@
                                     $status = $statuses[$ticket->status] ?? [$ticket->status, '#555', '#eee'];
                                     @endphp
                                     <form
-                                        action="#"
+                                        action="{{ route('Dashboard.UpdateTicketStatus',['lang' => app()->getLocale(),'ticket' => $ticket->id]) }}"
                                         method="post">
                                         @csrf @method('PUT')
                                         <select name="status" class="select-style">
@@ -361,8 +364,7 @@
                                                 باز
                                             </option>
                                             <option value="closed" {{ $ticket->status == 'closed' ? 'selected' : ''}}>
-                                                پرداخت
-                                                بسته
+                                                بسته شده
                                             </option>
                                             <option
                                                 value="answered" {{ $ticket->status == 'answered' ? 'selected' : ''}}>
@@ -387,13 +389,14 @@
                                 </td>
 
                                 <td style="text-align: center;">
-                                    <button popovertarget="order-details" type="button"
+                                    <button popovertarget="order-details-{{ $ticket->id }}" type="button"
                                             class="icon-btn delete-btn"
                                             style="cursor: pointer;">
                                         <i class="fas fa-eye"></i>
                                     </button>
 
-                                    <div id="order-details" class="modal" popover
+                                    <div id="order-details-{{ $ticket->id }}" class="modal" popover
+                                         ontoggle="if (event.newState === 'open') markTicketRead({{ $ticket->id }})"
                                          style="
                                         width: min(600px, 90vw);
                                         max-height: 80vh;
@@ -498,7 +501,7 @@
                                         margin-top: 20px;
                                         text-align: center;
                                     ">
-                                            <button onclick="document.getElementById('order-details').hidePopover()"
+                                            <button onclick="document.getElementById('order-details-{{ $ticket->id }}').hidePopover()"
                                                     style="
                                                     padding: 9px 28px;
                                                     border-radius: 8px;
@@ -525,4 +528,14 @@
             </div>
 
         </div>
+        <script type="text/javascript">
+            const markTicketRead = (ticketId) => {
+                fetch(`/{{ app()->getLocale() }}/Dashboard/tickets/read/${ticketId}`,{
+                    method: 'PUT',
+                    headers: {
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    }
+                })
+            }
+        </script>
 @endsection
