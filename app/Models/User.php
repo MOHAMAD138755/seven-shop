@@ -25,7 +25,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'name',
         'email',
         'password',
-        'profile_path'
+        'profile_path',
+        'department_id'
     ];
 
     public function comments()
@@ -71,6 +72,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function statusChanged(): HasMany
     {
         return $this->hasMany(User::class,'changed_by');
+    }
+
+    public function department(): BelongsTo
+    {
+        return $this->belongsTo(Department::class);
     }
 
     /**

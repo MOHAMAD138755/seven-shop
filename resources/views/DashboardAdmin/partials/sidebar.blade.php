@@ -47,6 +47,8 @@
         <a href="{{ route('Dashboard.departments',['lang' => app()->getLocale()]) }}" class="nav-link">
             <i class="fa fa-sitemap"></i> Departments
         </a>
+        @endrole
+        @role('administrator|department website|technical support')
         <a href="{{ route('Dashboard.tickets',['lang' => app()->getLocale()]) }}" class="nav-link">
             <i class="fa fa-headset"></i> Tickets
         </a>

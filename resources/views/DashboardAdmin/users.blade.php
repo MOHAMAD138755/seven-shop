@@ -388,7 +388,7 @@
                         <label>نقش کاربر</label>
                         <select name="role">
                             @forelse($roles as $role)
-                            <option value="{{ $role->name }}" @selected($user->hasRole($role->name))>{{ $role->name }}</option>
+                            <option value="{{ $role->name }}">{{ $role->name }}</option>
                             @empty
                                 <p style="text-align: center;color: red">نقشی یافت نشد</p>
                             @endforelse

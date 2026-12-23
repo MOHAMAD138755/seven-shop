@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Models\Department;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -41,6 +42,15 @@ class UserController extends Controller
 
         if ($user) {
             $user->assignRole($request->role);
+
+            if (in_array($request->role,['department website','technical support'])){
+                $department = Department::where('description',$request->role)->first();
+
+                if ($department) {
+                    $user->update(['department_id' => $department->id]);
+                }
+            }
+
             \Flasher\Toastr\Prime\toastr('کاربر با موفقیت اضاقه شد','success');
             return back();
         }
@@ -97,6 +107,16 @@ class UserController extends Controller
              $user->syncRoles([
                  'name' => $request['role']
              ]);
+
+            if (in_array($request->role,['department website','technical support'])){
+                $department = Department::where('description',$request->role)->first();
+
+                if ($department) {
+                    $user->update(['department_id' => $department->id]);
+                }
+            }else {
+                $user->update(['department_id' => null]);
+            }
         }
 
         $user->update([
@@ -107,6 +127,16 @@ class UserController extends Controller
         $user->syncRoles([
             'name' => $request['role']
         ]);
+
+        if (in_array($request->role,['department website','technical support'])){
+            $department = Department::where('description',$request->role)->first();
+
+            if ($department) {
+                $user->update(['department_id' => $department->id]);
+            }
+        }else {
+            $user->update(['department_id' => null]);
+        }
 
         \Flasher\Toastr\Prime\toastr('کاربر با موفقیت ویرایش شد','success');
         return back();

@@ -72,7 +72,7 @@ Route::domain('sevenshop.test')->group(function () {
         });
 
         Route::prefix('Dashboard')
-            ->middleware([LoginAdmin::class, 'role:administrator|writer'])->group(function () {
+            ->middleware([LoginAdmin::class, 'role:administrator|writer|department website|technical support'])->group(function () {
 
                 Route::controller(DashboardController::class)->group(function () {
                     Route::get('/', 'index')->name('Dashboard.َAdmin');
@@ -174,7 +174,7 @@ Route::domain('sevenshop.test')->group(function () {
                     Route::put('departments/update/{department}', 'update')->name('Dashboard.UpdateDepartment');
                 });
 
-                Route::middleware(['role:administrator'])
+                Route::middleware(['role:administrator|department website|technical support'])
                     ->controller(\App\Http\Controllers\Dashboard\TicketController::class)->group(function () {
                         Route::get('tickets', 'show')->name('Dashboard.tickets');
                         Route::put('tickets/status/{ticket}', 'update')->name('Dashboard.UpdateTicketStatus');
